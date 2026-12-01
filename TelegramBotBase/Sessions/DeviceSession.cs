@@ -132,7 +132,7 @@ public class DeviceSession : IDeviceSession
                                     string urlToOpen = null)
     {
 
-        await Client.TelegramClient.AnswerCallbackQueryAsync(callbackQueryId, message, showAlert, urlToOpen);
+        await Client.TelegramClient.AnswerCallbackQuery(callbackQueryId, message, showAlert: showAlert, url: urlToOpen);
 
     }
 
@@ -154,7 +154,7 @@ public class DeviceSession : IDeviceSession
         }
 
 
-        return await Api(a => a.EditMessageTextAsync(DeviceId, messageId, text, parseMode, replyMarkup: markup));
+        return await Api(a => a.EditMessageText(DeviceId, messageId, text: text, parseMode: parseMode, replyMarkup: markup));
     }
 
     /// <summary>
@@ -173,7 +173,7 @@ public class DeviceSession : IDeviceSession
         }
 
 
-        return await Api(a => a.EditMessageTextAsync(DeviceId, messageId, text, parseMode, replyMarkup: markup));
+        return await Api(a => a.EditMessageText(DeviceId, messageId, text: text, parseMode: parseMode, replyMarkup: markup));
 
     }
 
@@ -194,7 +194,7 @@ public class DeviceSession : IDeviceSession
             throw new MessageTooLongException(message.Text.Length);
         }
 
-        return await Api(a => a.EditMessageTextAsync(DeviceId, message.MessageId, message.Text, parseMode,
+        return await Api(a => a.EditMessageText(DeviceId, message.MessageId, text: message.Text, parseMode: parseMode,
                                                     replyMarkup: markup));
     }
 
@@ -207,7 +207,7 @@ public class DeviceSession : IDeviceSession
     public async Task<Message> EditReplyMarkup(int messageId, ButtonForm bf)
     {
 
-        return await Api(a => a.EditMessageReplyMarkupAsync(DeviceId, messageId, bf));
+        return await Api(a => a.EditMessageReplyMarkup(DeviceId, messageId, replyMarkup: bf));
     }
 
     /// <summary>
@@ -240,7 +240,7 @@ public class DeviceSession : IDeviceSession
         }
 
 
-        var t = Api(a => a.SendTextMessageAsync(deviceId, text, null, parseMode, replyParameters: replyTo,
+        var t = Api(a => a.SendMessage(deviceId, text, parseMode: parseMode, replyParameters: replyTo,
                                                 replyMarkup: markup, disableNotification: disableNotification));
 
         var o = GetOrigin(new StackTrace());
@@ -295,7 +295,7 @@ public class DeviceSession : IDeviceSession
         }
 
 
-        var t = Api(a => a.SendTextMessageAsync(DeviceId, text, null, parseMode, replyParameters: replyTo,
+        var t = Api(a => a.SendMessage(DeviceId, text, parseMode: parseMode, replyParameters: replyTo,
                                                 replyMarkup: markup, disableNotification: disableNotification));
 
         var o = GetOrigin(new StackTrace());
@@ -313,7 +313,7 @@ public class DeviceSession : IDeviceSession
     /// <param name="replyTo"></param>
     /// <param name="disableNotification"></param>
     /// <returns></returns>
-    public async Task<Message> Send(string text, IReplyMarkup markup, int replyTo = 0,
+    public async Task<Message> Send(string text, ReplyMarkup markup, int replyTo = 0,
                                     bool disableNotification = false, ParseMode parseMode = ParseMode.Markdown,
                                     bool markdownV2AutoEscape = true)
     {
@@ -333,7 +333,7 @@ public class DeviceSession : IDeviceSession
         }
 
 
-        var t = Api(a => a.SendTextMessageAsync(DeviceId, text, null, parseMode, replyParameters: replyTo,
+        var t = Api(a => a.SendMessage(DeviceId, text, parseMode: parseMode, replyParameters: replyTo,
                                                 replyMarkup: markup, disableNotification: disableNotification));
 
         var o = GetOrigin(new StackTrace());
@@ -363,7 +363,7 @@ public class DeviceSession : IDeviceSession
         InlineKeyboardMarkup markup = buttons;
 
 
-        var t = Api(a => a.SendPhotoAsync(DeviceId, file, null, caption, parseMode, replyParameters: replyTo,
+        var t = Api(a => a.SendPhoto(DeviceId, file, caption: caption, parseMode: parseMode, replyParameters: replyTo,
                                           replyMarkup: markup, disableNotification: disableNotification));
 
         var o = GetOrigin(new StackTrace());
@@ -393,7 +393,7 @@ public class DeviceSession : IDeviceSession
         InlineKeyboardMarkup markup = buttons;
 
 
-        var t = Api(a => a.SendVideoAsync(DeviceId, file, caption: caption, parseMode: parseMode,
+        var t = Api(a => a.SendVideo(DeviceId, file, caption: caption, parseMode: parseMode,
                                           replyParameters: replyTo, replyMarkup: markup,
                                           disableNotification: disableNotification));
 
@@ -423,7 +423,7 @@ public class DeviceSession : IDeviceSession
         InlineKeyboardMarkup markup = buttons;
 
 
-        var t = Api(a => a.SendVideoAsync(DeviceId, InputFile.FromUri(url), parseMode: parseMode,
+        var t = Api(a => a.SendVideo(DeviceId, InputFile.FromUri(url), parseMode: parseMode,
                                           replyParameters: replyTo, replyMarkup: markup,
                                           disableNotification: disableNotification));
 
@@ -458,7 +458,7 @@ public class DeviceSession : IDeviceSession
 
         var fts = InputFile.FromStream(ms, filename);
 
-        var t = Api(a => a.SendVideoAsync(DeviceId, fts, parseMode: parseMode, replyParameters: replyTo,
+        var t = Api(a => a.SendVideo(DeviceId, fts, parseMode: parseMode, replyParameters: replyTo,
                                           replyMarkup: markup, disableNotification: disableNotification));
 
         var o = GetOrigin(new StackTrace());
@@ -495,7 +495,7 @@ public class DeviceSession : IDeviceSession
 
         var fts = InputFile.FromStream(fs, filename);
 
-        var t = Api(a => a.SendVideoAsync(DeviceId, fts, parseMode: parseMode, replyParameters: replyTo,
+        var t = Api(a => a.SendVideo(DeviceId, fts, parseMode: parseMode, replyParameters: replyTo,
                                           replyMarkup: markup, disableNotification: disableNotification));
 
         var o = GetOrigin(new StackTrace());
@@ -574,7 +574,7 @@ public class DeviceSession : IDeviceSession
         }
 
 
-        var t = Api(a => a.SendDocumentAsync(DeviceId, document, null, null, caption, replyMarkup: markup,
+        var t = Api(a => a.SendDocument(DeviceId, document, caption: caption, replyMarkup: markup,
                                              disableNotification: disableNotification, replyParameters: replyTo));
 
         var o = GetOrigin(new StackTrace());
@@ -591,7 +591,7 @@ public class DeviceSession : IDeviceSession
     /// <returns></returns>
     public async Task SetAction(ChatAction action)
     {
-        await Api(a => a.SendChatActionAsync(DeviceId, action));
+        await Api(a => a.SendChatAction(DeviceId, action));
     }
 
     /// <summary>
@@ -609,7 +609,7 @@ public class DeviceSession : IDeviceSession
         {
             OneTimeKeyboard = oneTimeOnly
         };
-        return await Api(a => a.SendTextMessageAsync(DeviceId, requestMessage, replyMarkup: rck));
+        return await Api(a => a.SendMessage(DeviceId, requestMessage, replyMarkup: rck));
     }
 
     /// <summary>
@@ -627,7 +627,7 @@ public class DeviceSession : IDeviceSession
         {
             OneTimeKeyboard = oneTimeOnly
         };
-        return await Api(a => a.SendTextMessageAsync(DeviceId, requestMessage, replyMarkup: rcl));
+        return await Api(a => a.SendMessage(DeviceId, requestMessage, replyMarkup: rcl));
     }
 
     public async Task<Message> HideReplyKeyboard(string closedMsg = "Closed", bool autoDeleteResponse = true)
@@ -651,7 +651,7 @@ public class DeviceSession : IDeviceSession
     /// <returns></returns>
     public virtual async Task<bool> DeleteMessage(int messageId = -1)
     {
-        await Raw(a => a.DeleteMessageAsync(DeviceId, messageId));
+        await Raw(a => a.DeleteMessage(DeviceId, messageId));
 
         OnMessageDeleted(new MessageDeletedEventArgs(messageId));
 
@@ -672,7 +672,7 @@ public class DeviceSession : IDeviceSession
     public virtual async Task ChangeChatPermissions(ChatPermissions permissions)
     {
 
-        await Api(a => a.SetChatPermissionsAsync(DeviceId, permissions));
+        await Api(a => a.SetChatPermissions(DeviceId, permissions));
 
     }
 
@@ -777,7 +777,7 @@ public class DeviceSession : IDeviceSession
     {
         try
         {
-            await Api(a => a.RestrictChatMemberAsync(DeviceId, userId, permissions, useIndependentGroupPermission, until));
+            await Api(a => a.RestrictChatMember(DeviceId, userId, permissions: permissions, useIndependentChatPermissions: useIndependentGroupPermission, untilDate: until));
         }
         catch
         {
@@ -787,7 +787,7 @@ public class DeviceSession : IDeviceSession
     public virtual async Task<ChatMember> GetChatUser(long userId)
     {
 
-        return await Api(a => a.GetChatMemberAsync(DeviceId, userId));
+        return await Api(a => a.GetChatMember(DeviceId, userId));
 
     }
 
@@ -795,21 +795,21 @@ public class DeviceSession : IDeviceSession
     public virtual async Task KickUser(long userId, DateTime until = default)
     {
 
-        await Api(a => a.BanChatMemberAsync(DeviceId, userId, until));
+        await Api(a => a.BanChatMember(DeviceId, userId, untilDate: until));
 
     }
 
     public virtual async Task BanUser(long userId, DateTime until = default)
     {
 
-        await Api(a => a.BanChatMemberAsync(DeviceId, userId, until));
+        await Api(a => a.BanChatMember(DeviceId, userId, untilDate: until));
 
     }
 
     public virtual async Task UnbanUser(long userId)
     {
 
-        await Api(a => a.UnbanChatMemberAsync(DeviceId, userId));
+        await Api(a => a.UnbanChatMember(DeviceId, userId));
 
     }
 
